@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hướng dẫn sử dụng - Quản lý cửa hàng tạp hóa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #eef2f3, #ffffff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 56px; /* Điều chỉnh cho khớp với height của navbar */
+            left: 0;
+            width: 260px;
+            height: 100%;
+            background: #212529;
+            padding: 20px 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #adb5bd;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #0d6efd;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* CONTENT */
+        .content {
+            margin-left: 270px;
+            margin-top: 70px;
+            padding: 20px 30px;
+        }
+
+        /* CARD */
+        .card {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-title-custom {
+            color: #0d6efd;
+            font-weight: bold;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            color: #495057;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 25px;
+        }
+
+        /* IMAGE PLACEHOLDER */
+        .img-placeholder {
+            background-color: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            color: #6c757d;
+            margin: 20px 0;
+        }
+        
+        figcaption {
+            font-style: italic;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        #searchBox {
+            margin-bottom: 25px;
+            border-radius: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#menu">
+
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <span class="navbar-brand fw-bold">🛒 HỆ THỐNG QUẢN LÝ CỬA HÀNG TẠP HÓA</span>
+        </div>
+    </nav>
+
+    <div class="sidebar" id="menu">
+        <input type="text" id="searchBox" class="form-control form-control-sm" placeholder="🔍 Tìm kiếm chức năng...">
+        <h6 class="text-uppercase text-muted fw-bold mb-3 mt-2 px-2">Danh mục chính</h6>
+        <a href="#tongquan">🌟 Tổng quan</a>
+        <a href="#sanpham">📦 Quản lý Sản phẩm</a>
+        <a href="#khachhang">👤 Quản lý Khách hàng</a>
+        <a href="#hoadon">🧾 Bán hàng (Hóa đơn)</a>
+        <a href="#phieunhap">📥 Nhập hàng vào kho</a>
+        <a href="#thongkesp">📊 Thống kê Sản Phẩm</a>
+        <a href="#thongkedt">💰 Thống kê Doanh thu</a>
+        <a href="#nhanvien">👤 Quản lý Nhân viên</a>
+    </div>
+
+    <div class="content">
+
+        <div id="tongquan" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">🌟 Tổng quan phần mềm</h2>
+                <p>Chào mừng bạn đến với tài liệu hướng dẫn sử dụng phần mềm <strong>Quản lý Cửa hàng Tạp hóa</strong>. Hệ thống được thiết kế để giúp chủ cửa hàng tối ưu hóa quy trình bán hàng, kiểm soát kho chặt chẽ và theo dõi doanh thu trực quan nhất.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/trangchu.png" class="img-fluid mx-auto d-block" alt="Giao diện Trang chủ (Dashboard)" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 1: Giao diện tổng quan của phần mềm</figcaption>
+                </figure>
+            </div>
+        </div>
+
+
+
+        <div id="sanpham" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">📦 Quản lý Sản phẩm</h2>
+                <p>Phân hệ này giúp bạn quản lý toàn bộ danh mục hàng hóa đang kinh doanh tại cửa hàng.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/sanpham.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý sản phẩm" onerror="this.style.display='none'">
+
+                    </div>
+                    <figcaption>Hình 2: Giao diện danh sách Sản phẩm</figcaption>
+                </figure>
+
+                <h4>➕ 1. Thêm mới sản phẩm</h4>
+                <ol>
+                    <li>Nhấn nút <strong>Thêm mới</strong> trên thanh công cụ.</li>
+                    <li>Điền đầy đủ các thông tin: <em>Tên sản phẩm, Đơn vị tính, Giá bán, Số lượng ban đầu, chọn hình ảnh</em>.</li>
+                    <li>Nhấn <strong>Lưu</strong> để hoàn tất. Hệ thống sẽ cảnh báo nếu mã sản phẩm bị trùng hoặc giá bán nhỏ hơn 0.</li>
+                </ol>
+
+                <h4>👁️ 2. Tìm kiếm thông tin</h4>
+                <p>Nhập mã sản phẩm, tên sản phẩm vào ô tìm kiếm, danh sách sẽ tự động lọc kết quả tương ứng.</p>
+
+                <h4>✏️ 3. Cập nhật thông tin</h4>
+                <p>Click chọn một sản phẩm trên lưới dữ liệu, sau đó nhấn <strong>Sửa</strong>. Thay đổi các thông tin cần thiết (trừ Mã sản phẩm) và nhấn <strong>Lưu</strong>.</p>
+
+                <h4>🗑️ 4. Xóa sản phẩm (Có bảo mật)</h4>
+                <p>Chọn sản phẩm cần xóa và nhấn <strong>Xóa</strong>. Để đảm bảo an toàn dữ liệu, hệ thống sẽ yêu cầu bạn <strong>nhập mật khẩu quản lý</strong> trước khi thực hiện lệnh xóa vĩnh viễn.</p>
+            </div>
+        </div>
+
+        <div id="khachhang" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">👤 Quản lý Khách hàng</h2>
+                <p>Lưu trữ thông tin liên hệ của khách hàng để phục vụ việc giao hàng hoặc chăm sóc khách hàng về sau.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/khachhang.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý khách hàng" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 3: Giao diện quản lý danh sách Khách hàng</figcaption>
+                </figure>
+
+                <ul>
+                    <li><strong>Thêm khách hàng:</strong> Nhấn "Thêm", nhập <em>Tên khách hàng, Số điện thoại, Địa chỉ</em> và nhấn "Lưu".</li>
+                    <li><strong>Tìm kiếm:</strong> Nhập mã khách hàng, số điện thoại hoặc tên vào ô tìm kiếm, danh sách sẽ tự động lọc kết quả tương ứng.</li>
+                    <li><strong>Lưu ý khi xóa:</strong> Không thể xóa các khách hàng đã từng phát sinh giao dịch (đã có hóa đơn mua hàng) để đảm bảo tính toàn vẹn dữ liệu thống kê.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="hoadon" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">🧾 Bán hàng (Lập hóa đơn)</h2>
+                <p>Đây là phân hệ hoạt động thường xuyên nhất, dùng để thanh toán tiền cho khách mua hàng.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/hoadon.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý hóa đơn" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 4: Giao diện quản lý hóa đơn</figcaption>
+                </figure>
+
+                <h4>🛒 Quy trình lập hóa đơn:</h4>
+                <ol>
+                    <li>Mở form <strong>Hóa đơn</strong> và nhấn nút <strong>Tạo mới</strong>.</li>
+                    <li><strong>Chọn Khách hàng:</strong> Chọn từ danh sách thả xuống (có thể tìm nhanh bằng SĐT).</li>
+                    <li><strong>Thêm hàng vào giỏ:</strong> Chọn Sản phẩm, nhập Số lượng khách mua. Nhấn nút <strong>Thêm vào lưới</strong>. Hệ thống sẽ tự tính Thành tiền.</li>
+                    <li>Kiểm tra lại <strong>Tổng tiền thanh toán</strong> ở góc dưới cùng.</li>
+                    <li>Nhấn <strong>Lưu hóa đơn</strong> để ghi nhận doanh thu và trừ số lượng hàng trong kho.</li>
+                </ol>
+
+                <h4>🖨️ In biên lai:</h4>
+                <p>Sau khi lưu thành công, bạn có thể nhấn nút <strong>In hóa đơn</strong>. Hệ thống sẽ trích xuất ra bản in (Report) chuyên nghiệp để gửi cho khách hàng.</p>
+            </div>
+        </div>
+
+        <div id="phieunhap" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">📥 Nhập hàng vào kho (Phiếu nhập)</h2>
+                <p>Chức năng ghi nhận các đợt nhập hàng hóa mới, tự động cộng dồn số lượng vào kho.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/phieunhap.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý phiếu nhập" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 5: Giao diện quản lý phiếu nhập</figcaption>
+                </figure>
+
+                <h4>📝 Lập phiếu nhập:</h4>
+                <p>Tương tự như hóa đơn, bạn tạo phiếu, chọn mặt hàng cần nhập thêm, nhập số lượng và giá vốn, sau đó lưu lại. Tồn kho của mặt hàng đó sẽ tự động tăng lên ngay lập tức.</p>
+
+                <h4>👁️ Xem chi tiết đợt nhập:</h4>
+                <p>Để kiểm tra lại lô hàng đã nhập, bạn chỉ cần chọn một phiếu nhập trên danh sách và nhấn vào nút/cột <strong>Xem chi tiết</strong>. Một cửa sổ nhỏ sẽ hiện ra liệt kê tất cả các mặt hàng có trong phiếu nhập đó.</p>
+            </div>
+        </div>
+
+        <div id="thongkesp" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">📊 Thống kê Tồn kho</h2>
+                <p>Phục vụ cho việc kiểm kê định kỳ và ra quyết định nhập hàng.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/thongke_sp.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý thống kê sản phẩm" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 6: Giao diện thống kê sản phẩm</figcaption>
+                </figure>
+
+                <ul>
+                    <li><strong>Xem lượng tồn:</strong> Nắm bắt nhanh mặt hàng nào còn nhiều, mặt hàng nào sắp hết.</li>
+                    <li><strong>Lọc cảnh báo:</strong> Sử dụng bộ lọc để chỉ hiển thị các sản phẩm có số lượng dưới mức quy định (Ví dụ: &lt; 10 sản phẩm).</li>
+                    <li><strong>In ấn:</strong> Hỗ trợ xuất dữ liệu ra file báo cáo RDLC để đối chiếu kho thực tế.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="thongkedt" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">💰 Thống kê Doanh thu</h2>
+                <p>Báo cáo tình hình tài chính, dòng tiền ra vào của cửa hàng.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/thongke_dt.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý thống kê doanh thu" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 7: Giao diện thống kê doanh thu</figcaption>
+                </figure>
+
+                <h4>📅 Bộ lọc thời gian linh hoạt:</h4>
+                <p>Bạn có thể sử dụng ComboBox Lọc nhanh để xem doanh thu <strong>Hôm nay</strong>, <strong>Tháng này</strong>, hoặc tùy chọn <strong>Từ ngày - Đến ngày</strong> theo ý muốn.</p>
+
+                <h4>📈 Biểu đồ trực quan:</h4>
+                <p>Ngoài bảng số liệu chi tiết (Bao gồm Ngày lập, Số hóa đơn, Doanh thu), hệ thống nay đã tích hợp thêm <strong>Biểu đồ thống kê</strong>, giúp chủ cửa hàng dễ dàng nhận diện xu hướng tăng/giảm doanh thu qua từng ngày.</p>
+            </div>
+        </div>
+
+        <div id="nhanvien" class="card">
+            <div class="card-body">
+                <h2 class="card-title-custom">👨‍💼 Quản lý Nhân viên & Hệ thống</h2>
+                <p>Phân hệ này dành cho người quản trị để quản lý đội ngũ nhân sự và bảo mật tài khoản truy cập phần mềm.</p>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/nhanvien.png" class="img-fluid mx-auto d-block" alt="Giao diện quản lý nhân viên" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 8: Giao diện quản lý danh sách Nhân viên</figcaption>
+                </figure>
+
+                <h4>👥 1. Quản lý danh sách nhân viên</h4>
+                <p>Hệ thống cho phép lưu trữ các thông tin cơ bản của nhân viên để định danh người thực hiện các hóa đơn, phiếu nhập.</p>
+                <ul>
+                    <li><strong>Thêm nhân viên:</strong> Nhập thông tin <em>Họ tên, Số điện thoại, Chức vụ</em>.</li>
+                    <li><strong>Cấp tài khoản:</strong> Thiết lập tên đăng nhập và mật khẩu khởi tạo cho nhân viên mới.</li>
+                </ul>
+
+                <h4>🔐 2. Tính năng Đổi mật khẩu</h4>
+                <p>Để đảm bảo an toàn, mỗi nhân viên nên tự thay đổi mật khẩu cá nhân định kỳ.</p>
+                <ol>
+                    <li>Vào menu <strong>Hệ thống</strong> → Chọn <strong>Đổi mật khẩu</strong>.</li>
+                    <li>Nhập <strong>Mật khẩu cũ</strong> để xác minh danh tính.</li>
+                    <li>Nhập <strong>Mật khẩu mới</strong> và xác nhận lại một lần nữa.</li>
+                    <li>Nhấn <strong>Cập nhật</strong> để hoàn tất.</li>
+                </ol>
+
+                <figure>
+                    <div class="img-placeholder">
+                        <img src="images/doimatkhau.png" class="img-fluid mx-auto d-block" alt="Giao diện đổi mật khẩu" onerror="this.style.display='none'">
+                    </div>
+                    <figcaption>Hình 9: Giao diện Form Đổi mật khẩu</figcaption>
+                </figure>
+
+                <h4>⚠️ 3. Lưu ý về quyền hạn</h4>
+                <hr />
+                <ul>
+                    <li>Chỉ tài khoản có quyền <strong>Quản trị (Admin)</strong> mới có thể thêm hoặc xóa nhân viên khác.</li>
+                    <li>Mật khẩu này cũng chính là mật khẩu dùng để xác nhận khi thực hiện thao tác <strong>Xóa sản phẩm/hóa đơn</strong>. Bạn tuyệt đối không nên chia sẻ mật khẩu của mình cho người khác.</li>
+                </ul>
+            </div>
+        </div>
+
+
+
+        <div class="footer">
+            <hr>
+            © 2026 - Tài liệu hướng dẫn sử dụng Đồ án Quản lý cửa hàng tạp hóa - Nguyễn Thị Trà My<br>
+            <em>Phiên bản 1.0</em>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // SCRIPT TÌM KIẾM CHỨC NĂNG
+        document.getElementById("searchBox").addEventListener("keyup", function () {
+            let value = this.value.toLowerCase();
+            let cards = document.querySelectorAll(".card");
+            let hasResult = false;
+
+            cards.forEach(card => {
+                let cardText = card.innerText.toLowerCase();
+                if (cardText.includes(value)) {
+                    card.style.display = "block";
+                    hasResult = true;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+
+        // HIỆU ỨNG ACTIVE SIDEBAR KHI CUỘN (Scrollspy)
+        const sections = document.querySelectorAll('.card');
+        const navLinks = document.querySelectorAll('.sidebar a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
